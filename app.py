@@ -1,71 +1,68 @@
 import streamlit as st
-import pandas as pd
-import random
 
-st.set_page_config(page_title="BallCast AI", page_icon="🏏")
-st.title("🏏 BallCast AI")
+st.set_page_config(page_title="BallCast AI - Cricbuzz Style", page_icon="🏏", layout="centered")
 
-# --- 1. LOGO ---
-logos = {
- "Mumbai Indians": "💙 MI",
- "Chennai Super Kings": "💛 CSK",
- "Royal Challengers Bengaluru": "❤️ RCB",
- "Kolkata Knight Riders": "💜 KKR",
- "Sunrisers Hyderabad": "🧡 SRH",
- "Delhi Capitals": "💙 DC",
- "Punjab Kings": "❤️ PBKS",
- "Rajasthan Royals": "🩷 RR",
- "Lucknow Super Giants": "🩵 LSG",
- "Gujarat Titans": "🖤 GT"
-}
+# --- CRICBUZZ STYLE - PAHILA SARKHACH FAKT LOOK NAVIN ---
+st.markdown("""
+<style>
+.stApp { background-color: #E8E8E8; }
+.header { background-color: #009270; padding: 12px; border-radius: 10px; text-align: center; color: white; }
+.header h1 { color: white !important; margin: 0; font-size: 32px !important; }
+.header p { margin: 0; font-size: 14px; opacity: 0.9; }
+.score-card { background-color: white; padding: 15px; border-radius: 10px; border-left: 5px solid #009270; margin-top: 10px; }
+.stButton > button { background-color: #009270 !important; color: white !important; font-size: 20px !important; font-weight: bold !important; width: 100%; border-radius: 10px; padding: 12px; border: none; }
+</style>
+""", unsafe_allow_html=True)
 
-# --- 2. PLAYING 11 ---
-playing11 = {
- "Mumbai Indians": ["Rohit Sharma", "Ryan Rickelton", "Suryakumar Yadav", "Tilak Varma", "Hardik Pandya", "Naman Dhir", "Deepak Chahar", "Trent Boult", "Jasprit Bumrah", "Karn Sharma", "Mitchell Santner"],
- "Chennai Super Kings": ["Ruturaj Gaikwad", "Devon Conway", "Shivam Dube", "MS Dhoni", "Ravindra Jadeja", "Rachin Ravindra", "Noor Ahmad", "Matheesha Pathirana", "Khaleel Ahmed", "Anshul Kamboj", "Ayush Mhatre"],
- "Royal Challengers Bengaluru": ["Virat Kohli", "Phil Salt", "Rajat Patidar", "Liam Livingstone", "Krunal Pandya", "Tim David", "Bhuvneshwar Kumar", "Josh Hazlewood", "Yash Dayal", "Suyash Sharma", "Devdutt Padikkal"],
- "Kolkata Knight Riders": ["Quinton de Kock", "Ajinkya Rahane", "Rinku Singh", "Andre Russell", "Ramandeep Singh", "Sunil Narine", "Varun Chakaravarthy", "Harshit Rana", "Vaibhav Arora", "Angkrish Raghuvanshi", "Anrich Nortje"],
- "Sunrisers Hyderabad": ["Travis Head", "Abhishek Sharma", "Ishan Kishan", "Nitish Reddy", "Heinrich Klaasen", "Aniket Verma", "Pat Cummins", "Harshal Patel", "Mohammed Shami", "Zeeshan Ansari", "Eshan Malinga"],
- "Delhi Capitals": ["KL Rahul", "Faf du Plessis", "Abishek Porel", "Axar Patel", "Tristan Stubbs", "Ashutosh Sharma", "Vipraj Nigam", "Mitchell Starc", "Kuldeep Yadav", "Mukesh Kumar", "T Natarajan"],
- "Punjab Kings": ["Priyansh Arya", "Prabhsimran Singh", "Shreyas Iyer", "Nehal Wadhera", "Shashank Singh", "Marcus Stoinis", "Marco Jansen", "Arshdeep Singh", "Yuzvendra Chahal", "Harpreet Brar", "Azmatullah Omarzai"],
- "Rajasthan Royals": ["Yashasvi Jaiswal", "Vaibhav Suryavanshi", "Sanju Samson", "Riyan Parag", "Dhruv Jurel", "Shimron Hetmyer", "Wanindu Hasaranga", "Jofra Archer", "Maheesh Theekshana", "Sandeep Sharma", "Tushar Deshpande"],
- "Lucknow Super Giants": ["Aiden Markram", "Mitchell Marsh", "Nicholas Pooran", "Rishabh Pant", "Ayush Badoni", "David Miller", "Abdul Samad", "Shardul Thakur", "Avesh Khan", "Ravi Bishnoi", "Digvesh Rathi"],
- "Gujarat Titans": ["Shubman Gill", "Sai Sudharsan", "Jos Buttler", "Shahrukh Khan", "Rahul Tewatia", "Rashid Khan", "Washington Sundar", "Mohammed Siraj", "Prasidh Krishna", "Sai Kishore", "Kagiso Rabada"]
-}
+# HEADER - CRICBUZZ SARKHA
+st.markdown("""
+<div class="header">
+<h1>🏏 BallCast AI</h1>
+<p>Cricket Match Winner Prediction • Live</p>
+</div>
+""", unsafe_allow_html=True)
 
-teams = list(logos.keys())
+teams = ["Mumbai Indians","Chennai Super Kings","Royal Challengers Bengaluru","Kolkata Knight Riders","Sunrisers Hyderabad","Delhi Capitals","Punjab Kings","Rajasthan Royals","Lucknow Super Giants","Gujarat Titans"]
+
+st.markdown("### Match Details")
 
 team1 = st.selectbox("Team 1 (Batting)", teams, index=0)
 team2 = st.selectbox("Team 2 (Bowling)", teams, index=1)
 
-st.markdown(f"### {logos[team1]}  VS  {logos[team2]}")
-
-# --- 3. TOSS ---
+# TOSS - PAHILA SARKHACH
 toss_winner = st.selectbox("Toss Winner", [team1, team2])
 toss_decision = st.selectbox("Toss Decision", ["Bat", "Bowl"])
 
-# --- 4. LIVE SCORE INPUT ---
-st.markdown("### 📺 Live Score (Manual Update)")
-score = st.number_input("Current Score", min_value=0, value=82)
-wickets = st.slider("Wickets", 0, 10, 3)
-overs = st.number_input("Overs", min_value=0.0, value=10.0, step=0.1)
-target = st.number_input("Target", min_value=0, value=160)
+st.markdown("### Live Score - Cricbuzz Style")
 
-# --- 5. PLAYING 11 SHOW ---
-with st.expander(f"👥 {team1} Playing 11"):
-    for p in playing11.get(team1, []):
-        st.write("• " + p)
-with st.expander(f"👥 {team2} Playing 11"):
-    for p in playing11.get(team2, []):
-        st.write("• " + p)
+col1, col2 = st.columns(2)
+with col1:
+    score = st.number_input("Current Score", min_value=0, value=82)
+    overs = st.number_input("Overs", min_value=0.0, value=10.0, step=0.1)
+with col2:
+    wickets = st.number_input("Wickets", min_value=0, max_value=10, value=3)
+    target = st.number_input("Target", min_value=0, value=160)
 
-# --- 6. PREDICTION ---
+# LIVE SCORECARD PREVIEW
+st.markdown(f"""
+<div class="score-card">
+<b>{team1} : {score}/{wickets} ({overs} Overs)</b><br>
+<span style="color:grey;">{team2} vs {team1} • Need {target-score} runs • Toss: {toss_winner} won toss & chose to {toss_decision}</span>
+</div>
+""", unsafe_allow_html=True)
+
+st.markdown("<br>", unsafe_allow_html=True)
+
 if st.button("🔮 Predict Winner"):
     balls_left = max(1, 120 - int(overs*6))
-    crr = score / max(1, overs) if overs>0 else 0
-    rrr = (target - score) / (balls_left/6) if balls_left>0 else 0
-    win_prob = int(max(10, min(90, 58 + (crr-rrr)*4 - wickets*2 + (5 if toss_winner==team1 else -5))))
-    st.markdown(f"### 🏆 {team1 if win_prob>=50 else team2} jinkel - {max(win_prob, 100-win_prob)}% chance")
-    st.progress(max(win_prob, 100-win_prob)/100)
-    st.write(f"CRR: {crr:.2f} | RRR: {rrr:.2f} | Runs Needed: {target-score} in {balls_left} balls")
+    crr = score / max(1, overs) if overs > 0 else 0
+    rrr = (target - score) / (balls_left/6) if balls_left > 0 else 0
+    win_prob = int(max(10, min(90, 58 + (crr-rrr)*4 - wickets*2 + (5 if toss_winner == team1 else -5))))
+    winner = team1 if win_prob >= 50 else team2
+    prob = max(win_prob, 100-win_prob)
+
+    st.markdown(f"### 🏆 {winner} Jinkel - {prob}% Chance")
+    st.progress(prob/100)
+    st.write(f"**CRR:** {crr:.2f} | **RRR:** {rrr:.2f} | **Runs Needed:** {target-score} in {balls_left} balls")
     st.balloons()
+    st.success(f"{team1} vs {team2} - Prediction Done!")
