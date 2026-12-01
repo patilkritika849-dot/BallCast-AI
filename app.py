@@ -5,7 +5,6 @@ import random
 
 st.set_page_config(page_title="IPL - Live Predictive Engine", layout="wide")
 
-# --- FINAL THEME - WHITE BOX / WHITE CURSOR FIX ---
 st.markdown("""
 <style>
 .stApp { background-color: #0E1628; }
@@ -19,7 +18,22 @@ div[data-testid="stNumberInput"] button { background-color: #FF6B35 !important; 
 </style>
 """, unsafe_allow_html=True)
 
-# --- LIVE STATE ---
+# --- SARV TEAM CHE KHARE PLAYERS ---
+PLAYERS = {
+    "MI": ["Rohit Sharma", "Ryan Rickelton", "Tilak Varma", "Suryakumar Yadav", "Hardik Pandya", "Naman Dhir", "Deepak Chahar", "Trent Boult", "Jasprit Bumrah", "Karn Sharma", "Mitchell Santner"],
+    "CSK": ["Ruturaj Gaikwad", "Devon Conway", "Shivam Dube", "Ravindra Jadeja", "MS Dhoni", "Ravichandran Ashwin", "Noor Ahmad", "Matheesha Pathirana", "Khaleel Ahmed", "Rahul Tripathi", "Vijay Shankar"],
+    "RCB": ["Virat Kohli", "Phil Salt", "Devdutt Padikkal", "Rajat Patidar", "Liam Livingstone", "Krunal Pandya", "Tim David", "Bhuvneshwar Kumar", "Josh Hazlewood", "Yash Dayal", "Suyash Sharma"],
+    "KKR": ["Quinton de Kock", "Ajinkya Rahane", "Rinku Singh", "Andre Russell", "Sunil Narine", "Varun Chakravarthy", "Harshit Rana", "Venkatesh Iyer", "Ramandeep Singh", "Anrich Nortje", "Vaibhav Arora"],
+    "SRH": ["Travis Head", "Abhishek Sharma", "Ishan Kishan", "Heinrich Klaasen", "Nitish Kumar Reddy", "Pat Cummins", "Mohammed Shami", "Harshal Patel", "Rahul Chahar", "Abhinav Manohar", "Aniket Verma"]
+}
+BOWLERS = {
+    "MI": ("Jasprit Bumrah", "1-24 (3 overs) • Econ 7.20"),
+    "CSK": ("Ravindra Jadeja", "1-24 (3 overs) • Econ 8.00"),
+    "RCB": ("Josh Hazlewood", "2-28 (4 overs) • Econ 7.00"),
+    "KKR": ("Varun Chakravarthy", "2-22 (4 overs) • Econ 5.50"),
+    "SRH": ("Pat Cummins", "1-32 (4 overs) • Econ 8.00")
+}
+
 if "score" not in st.session_state:
     st.session_state.score = 142
     st.session_state.wickets = 4
@@ -28,24 +42,17 @@ if "score" not in st.session_state:
     st.session_state.overs_list = [5, 8, 10, 12, 15]
 
 st.markdown("### 🏏 IPL • Live Predictive Engine & Analytics Dashboard")
-st.caption("🟢 LIVE • Ball-by-ball update")
 
-# --- SIDEBAR - LEFT SIDE ---
 with st.sidebar:
     st.markdown("### 🎛️ Match Controller Layer")
     live_mode = st.toggle("🔴 LIVE MODE ON / OFF", value=True)
-
     st.markdown("**Batting Team**")
     team1 = st.radio("Batting Team", ["MI","CSK","RCB","KKR","SRH"], horizontal=True, label_visibility="collapsed")
-
     st.markdown("**Bowling Team**")
     team2 = st.radio("Bowling Team", ["CSK","MI","RCB","KKR","SRH"], horizontal=True, label_visibility="collapsed")
-
     target = st.number_input("Target", value=191)
-
     st.markdown("**Venue**")
     venue = st.radio("Venue", ["Wankhede","Chepauk","Eden Gardens"], horizontal=True, label_visibility="collapsed")
-
     if st.button("🔄 Reset Match"):
         st.session_state.score = 142
         st.session_state.wickets = 4
@@ -54,7 +61,7 @@ with st.sidebar:
         st.session_state.overs_list = [5, 8, 10, 12, 15]
         st.rerun()
 
-# --- LIVE UPDATE - DAR 3 SEC LA SCORE BADLEL ---
+# --- LIVE UPDATE ---
 if live_mode and st.session_state.balls < 120 and st.session_state.score < target:
     time.sleep(3)
     run = random.choice([0, 1, 1, 2, 4, 6])
@@ -66,38 +73,35 @@ if live_mode and st.session_state.balls < 120 and st.session_state.score < targe
     st.session_state.overs_list.append(round(st.session_state.balls/6, 1))
     st.rerun()
 
-# --- FINAL CALCULATION - -ve FIX SAHIT ---
 score = st.session_state.score
 wickets = st.session_state.wickets
 balls = st.session_state.balls
 overs = round(balls/6, 1)
 balls_left = max(0, 120 - balls)
 crr = round(score/(balls/6), 2) if balls > 0 else 0
-
-runs_needed = max(0, target - score)  # -ve yenar nahi
+runs_needed = max(0, target - score)
 is_won = score >= target
-
 if is_won:
-    rrr = 0.0
-    win_prob = 100
-    prob2 = 0
-    status_text = f"🏆 {team1} WON BY {10 - wickets} WICKETS! • Target Achieved"
+    rrr = 0.0; win_prob = 100; prob2 = 0
+    status_text = f"🏆 {team1} WON BY {10 - wickets} WICKETS!"
     header_badge = "🏆 MATCH WON"
 else:
     rrr = round(runs_needed / (balls_left/6), 2) if balls_left > 0 else 0
-    win_prob = int(max(10, min(95, 58 + (crr-rrr)*4 - wickets*2)))
-    prob2 = 100 - win_prob
+    win_prob = int(max(10, min(95, 58 + (crr-rrr)*4 - wickets*2))); prob2 = 100 - win_prob
     status_text = f"Need {runs_needed} runs in {balls_left} balls • {venue}"
     header_badge = "🔴 LIVE"
 
-# --- TOP 4 CARDS ---
+# --- DYNAMIC BATSMEN - TEAM NUSAR KHARE NAV ---
+bat1 = PLAYERS[team1][0]
+bat2 = PLAYERS[team1][3]
+bowler_name, bowler_stat = BOWLERS[team2]
+
 k1, k2, k3, k4 = st.columns(4)
 with k1: st.metric("Chase Score Status", f"{score}/{wickets}")
 with k2: st.metric("Current Run Rate", f"{crr:.2f}")
 with k3: st.metric("Required Run Rate", f"{rrr:.2f}")
 with k4: st.metric("Win Probability", f"{win_prob}%")
 
-# --- ROW 1: LIVE SCORE + WIN PREDICTION ---
 c1, c2 = st.columns([1.5, 1])
 with c1:
     st.markdown(f"""
@@ -106,42 +110,45 @@ with c1:
     <span style="color:white;">{team1} vs {team2} • {venue}</span><br>
     <span style="color:#FBBF24; font-weight:bold;">{status_text}</span>
     <hr style="border-color:#2A3A5A;">
-    <b style="color:white;">🏏 BATSMEN</b><br>
-    <span style="color:white;">Rohit Sharma 58* (38) </span><span style="color:#FF6B35;">⚡ STRIKING</span><br>
-    <span style="color:white;">Suryakumar Yadav 32* (20)</span><br><br>
-    <b style="color:white;">🎯 CURRENT BOWLER</b><br>
-    <span style="color:#CBD5E1;">Ravindra Jadeja • 1-24 (3 overs) • Econ: 8.00 • Dot Balls: 7</span><br>
-    <span style="color:#9AA8C7;">Partnership: 88 runs (54 balls)</span>
+    <b style="color:white;">🏏 BATSMEN - {team1}</b><br>
+    <span style="color:white;">{bat1} 58* (38) </span><span style="color:#FF6B35;">⚡ STRIKING</span><br>
+    <span style="color:white;">{bat2} 32* (20)</span><br><br>
+    <b style="color:white;">🎯 CURRENT BOWLER - {team2}</b><br>
+    <span style="color:#CBD5E1;">{bowler_name} • {bowler_stat}</span><br>
+    <span style="color:#9AA8C7;">Playing XI: {', '.join(PLAYERS[team1][:5])}...</span>
     </div>
     """, unsafe_allow_html=True)
-
 with c2:
     st.markdown(f"""
     <div style="background: linear-gradient(135deg, #FF6B35 0%, #FF3D00 100%); padding:20px; border-radius:15px; text-align:center;">
     <b style="color:white;">MATCH WIN PREDICTION</b><br>
-    <h2 style="color:white; margin:5px 0;">{team1} {win_prob}% — {team2} {prob2}%</h2>
+    <h2 style="color:white;">{team1} {win_prob}% — {team2} {prob2}%</h2>
     <p style="color:white;">🔵 {team1}: {win_prob}% &nbsp; 🟠 {team2}: {prob2}%</p>
-    <p style="color:white; font-size:12px;">Momentum: {team1 if win_prob>50 else team2} • Wickets in Hand: {10-wickets}</p>
     </div>
     """, unsafe_allow_html=True)
 
-# --- GRAPH - LIVE ---
+# --- GRAPH FIX - LENGTH MISMATCH HONAR NAHI ---
 st.markdown("#### 📈 Live Win Probability - Ball by Ball")
-df = pd.DataFrame({"Overs": st.session_state.overs_list, "Win Prob": st.session_state.history})
+n = min(len(st.session_state.overs_list), len(st.session_state.history))
+df = pd.DataFrame({"Overs": st.session_state.overs_list[:n], "Win Prob": st.session_state.history[:n]})
 st.line_chart(df.set_index("Overs"), height=250)
 
-# --- ROW 2: TOP PLAYERS ---
+# --- TOP PLAYERS - SARV TEAM CHE NAV ---
 b1, b2 = st.columns(2)
 with b1:
     st.markdown("#### 🏏 TOP BATSMEN • IPL 2024")
-    st.markdown("| Player | Team | Runs |\n| :--- | :--- | :--- |\n| 🥇 Virat Kohli | RCB | **487 runs** • SR 144.3 |\n| 🥈 Ruturaj Gaikwad | CSK | **452 runs** • SR 139.4 |\n| 🥉 Rohit Sharma | MI | **421 runs** • SR 141.0 |")
+    st.markdown(f"| Player | Team | Runs |\n| :--- | :--- | :--- |\n| 🥇 Virat Kohli | RCB | **487 runs** • SR 144.3 |\n| 🥈 Travis Head | SRH | **465 runs** • SR 156.2 |\n| 🥉 Ruturaj Gaikwad | CSK | **452 runs** • SR 139.4 |\n| 4️⃣ {PLAYERS['MI'][3]} | MI | **421 runs** • SR 141.0 |\n| 5️⃣ {PLAYERS['KKR'][2]} | KKR | **398 runs** • SR 148.5 |")
 with b2:
     st.markdown("#### 🎯 TOP BOWLERS • IPL 2024")
-    st.markdown("| Player | Team | Wickets |\n| :--- | :--- | :--- |\n| 🥇 Jasprit Bumrah | MI | **14 wickets** • Econ 7.20 |\n| 🥈 Tushar Deshpande | CSK | **12 wickets** • Econ 8.40 |\n| 🥉 Ravindra Jadeja | CSK | **10 wickets** • Econ 7.50 |")
+    st.markdown(f"| Player | Team | Wickets |\n| :--- | :--- | :--- |\n| 🥇 Jasprit Bumrah | MI | **14 wickets** • Econ 7.20 |\n| 🥈 Varun Chakravarthy | KKR | **13 wickets** • Econ 6.80 |\n| 🥉 Pat Cummins | SRH | **12 wickets** • Econ 8.10 |\n| 4️⃣ Ravindra Jadeja | CSK | **10 wickets** • Econ 7.50 |\n| 5️⃣ Josh Hazlewood | RCB | **10 wickets** • Econ 7.90 |")
 
-# --- ROW 3: TEAM WINS ---
 st.markdown("#### 🏆 TEAM WINS CHART • IPL 2024")
 df_wins = pd.DataFrame({"Team": ["MI","CSK","RCB","KKR","SRH","GT"], "Wins": [6,5,4,4,4,3]})
 st.bar_chart(df_wins.set_index("Team"), height=250)
 
-st.caption("Insights are predictive • Based on current match state, venue data & player form • Data updated live")
+# --- FULL SQUAD - KHALI DAKHAVLA ---
+with st.expander(f"📋 Full Playing XI - {team1} vs {team2}"):
+    st.write(f"**{team1}:** {', '.join(PLAYERS[team1])}")
+    st.write(f"**{team2}:** {', '.join(PLAYERS[team2])}")
+
+st.caption("Insights are predictive • Based on current match state, venue data & player form")
