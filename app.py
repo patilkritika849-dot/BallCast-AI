@@ -84,13 +84,13 @@ if live_mode and st.session_state.balls < 120 and st.session_state.score < targe
     if is_out:
         msg = f"{ov} ov: WICKET! {bat} OUT!"
     elif run == 6:
-        msg = f"{ov} ov: 6! {bat} cha GAGANBHEDI SIX!"
+        msg = f"{ov} ov: 6! {bat} Outstanding SIX!"
     elif run == 4:
-        msg = f"{ov} ov: 4! {bat} cha sundar cover drive!"
+        msg = f"{ov} ov: 4! {bat} best cover drive!"
     elif run == 0:
-        msg = f"{ov} ov: DOT! Bowler cha pressure!"
+        msg = f"{ov} ov: DOT! what a Baller pressure!"
     else:
-        msg = f"{ov} ov: {run} run, changli running!"
+        msg = f"{ov} ov: {run} run,  running!"
     st.session_state.commentary.insert(0, msg)
     st.session_state.commentary = st.session_state.commentary[:6]
     st.rerun()
