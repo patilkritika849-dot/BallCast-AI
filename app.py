@@ -43,11 +43,24 @@ COMMENTARY_POOL = [
     "6! Slog sweep - ekdam clean hit!"
 ]
 
+# --- SESSION FIX - JUNYA SESSION SATHI PAN CHALEL ---
 if "score" not in st.session_state:
-    st.session_state.score = 142; st.session_state.wickets = 4; st.session_state.balls = 92
-    st.session_state.history = [72,65,68,60,62]; st.session_state.overs_list = [5,8,10,12,15]
-    st.session_state.commentary = ["15.2 ov: Rohit Sharma ne 4 marla! 🔥","15.1 ov: Dot ball, Jadeja cha pressure!","15.0 ov: 6! Suryakumar cha motha six!"]
+    st.session_state.score = 142
+    st.session_state.wickets = 4
+    st.session_state.balls = 92
+    st.session_state.history = [72,65,68,60,62]
+    st.session_state.overs_list = [5,8,10,12,15]
 
+# HA NAVIN 3 LINE - HECH MAIN FIX AHE
+if "commentary" not in st.session_state:
+    st.session_state.commentary = [
+        "15.2 ov: Rohit Sharma ne 4 marla! 🔥",
+        "15.1 ov: Dot ball, Jadeja cha pressure!",
+        "15.0 ov: 6! Suryakumar cha motha six!"
+    ]
+  # Juna: for c in st.session_state.commentary:
+# Navin:
+for c in st.session_state.get("commentary", ["Live Commentary yetay..."]):
 st.markdown("### 🏏 IPL • Live Pro Dashboard")
 
 with st.sidebar:
