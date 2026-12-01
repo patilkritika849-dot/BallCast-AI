@@ -133,18 +133,35 @@ n = min(len(st.session_state.overs_list), len(st.session_state.history))
 df = pd.DataFrame({"Overs": st.session_state.overs_list[:n], "Win Prob": st.session_state.history[:n]})
 st.line_chart(df.set_index("Overs"), height=250)
 
-# --- TOP PLAYERS - SARV TEAM CHE NAV ---
+
+# --- TOP PLAYERS - ATA NAV WHITE + COLOURFUL DISEL ---
 b1, b2 = st.columns(2)
+
 with b1:
     st.markdown("#### 🏏 TOP BATSMEN • IPL 2024")
-    st.markdown(f"| Player | Team | Runs |\n| :--- | :--- | :--- |\n| 🥇 Virat Kohli | RCB | **487 runs** • SR 144.3 |\n| 🥈 Travis Head | SRH | **465 runs** • SR 156.2 |\n| 🥉 Ruturaj Gaikwad | CSK | **452 runs** • SR 139.4 |\n| 4️⃣ {PLAYERS['MI'][3]} | MI | **421 runs** • SR 141.0 |\n| 5️⃣ {PLAYERS['KKR'][2]} | KKR | **398 runs** • SR 148.5 |")
+    st.markdown("""
+    <table style="width:100%; border-collapse:collapse; background:#1A243A; border-radius:10px; overflow:hidden;">
+    <tr style="background:#FF6B35;"><th style="color:white; padding:8px; text-align:left;">Player</th><th style="color:white; padding:8px;">Team</th><th style="color:white; padding:8px;">Runs</th></tr>
+    <tr style="border-bottom:1px solid #2A3A5A;"><td style="color:white; padding:8px;">🥇 <b>Virat Kohli</b></td><td style="color:#38BDF8; padding:8px; text-align:center;">RCB</td><td style="color:#FBBF24; padding:8px; text-align:center;"><b>487</b> • SR 144.3</td></tr>
+    <tr style="border-bottom:1px solid #2A3A5A;"><td style="color:white; padding:8px;">🥈 <b>Travis Head</b></td><td style="color:#FB923C; padding:8px; text-align:center;">SRH</td><td style="color:#FBBF24; padding:8px; text-align:center;"><b>465</b> • SR 156.2</td></tr>
+    <tr style="border-bottom:1px solid #2A3A5A;"><td style="color:white; padding:8px;">🥉 <b>Ruturaj Gaikwad</b></td><td style="color:#FACC15; padding:8px; text-align:center;">CSK</td><td style="color:#FBBF24; padding:8px; text-align:center;"><b>452</b> • SR 139.4</td></tr>
+    <tr style="border-bottom:1px solid #2A3A5A;"><td style="color:white; padding:8px;">4️⃣ <b>Suryakumar Yadav</b></td><td style="color:#60A5FA; padding:8px; text-align:center;">MI</td><td style="color:#FBBF24; padding:8px; text-align:center;"><b>421</b> • SR 141.0</td></tr>
+    <tr><td style="color:white; padding:8px;">5️⃣ <b>Rinku Singh</b></td><td style="color:#A78BFA; padding:8px; text-align:center;">KKR</td><td style="color:#FBBF24; padding:8px; text-align:center;"><b>398</b> • SR 148.5</td></tr>
+    </table>
+    """, unsafe_allow_html=True)
+
 with b2:
     st.markdown("#### 🎯 TOP BOWLERS • IPL 2024")
-    st.markdown(f"| Player | Team | Wickets |\n| :--- | :--- | :--- |\n| 🥇 Jasprit Bumrah | MI | **14 wickets** • Econ 7.20 |\n| 🥈 Varun Chakravarthy | KKR | **13 wickets** • Econ 6.80 |\n| 🥉 Pat Cummins | SRH | **12 wickets** • Econ 8.10 |\n| 4️⃣ Ravindra Jadeja | CSK | **10 wickets** • Econ 7.50 |\n| 5️⃣ Josh Hazlewood | RCB | **10 wickets** • Econ 7.90 |")
-
-st.markdown("#### 🏆 TEAM WINS CHART • IPL 2024")
-df_wins = pd.DataFrame({"Team": ["MI","CSK","RCB","KKR","SRH","GT"], "Wins": [6,5,4,4,4,3]})
-st.bar_chart(df_wins.set_index("Team"), height=250)
+    st.markdown("""
+    <table style="width:100%; border-collapse:collapse; background:#1A243A; border-radius:10px; overflow:hidden;">
+    <tr style="background:#2563EB;"><th style="color:white; padding:8px; text-align:left;">Player</th><th style="color:white; padding:8px;">Team</th><th style="color:white; padding:8px;">Wickets</th></tr>
+    <tr style="border-bottom:1px solid #2A3A5A;"><td style="color:white; padding:8px;">🥇 <b>Jasprit Bumrah</b></td><td style="color:#60A5FA; padding:8px; text-align:center;">MI</td><td style="color:#34D399; padding:8px; text-align:center;"><b>14</b> • Econ 7.20</td></tr>
+    <tr style="border-bottom:1px solid #2A3A5A;"><td style="color:white; padding:8px;">🥈 <b>Varun Chakravarthy</b></td><td style="color:#A78BFA; padding:8px; text-align:center;">KKR</td><td style="color:#34D399; padding:8px; text-align:center;"><b>13</b> • Econ 6.80</td></tr>
+    <tr style="border-bottom:1px solid #2A3A5A;"><td style="color:white; padding:8px;">🥉 <b>Pat Cummins</b></td><td style="color:#FB923C; padding:8px; text-align:center;">SRH</td><td style="color:#34D399; padding:8px; text-align:center;"><b>12</b> • Econ 8.10</td></tr>
+    <tr style="border-bottom:1px solid #2A3A5A;"><td style="color:white; padding:8px;">4️⃣ <b>Ravindra Jadeja</b></td><td style="color:#FACC15; padding:8px; text-align:center;">CSK</td><td style="color:#34D399; padding:8px; text-align:center;"><b>10</b> • Econ 7.50</td></tr>
+    <tr><td style="color:white; padding:8px;">5️⃣ <b>Josh Hazlewood</b></td><td style="color:#38BDF8; padding:8px; text-align:center;">RCB</td><td style="color:#34D399; padding:8px; text-align:center;"><b>10</b> • Econ 7.90</td></tr>
+    </table>
+    """, unsafe_allow_html=True)
 
 # --- FULL SQUAD - KHALI DAKHAVLA ---
 with st.expander(f"📋 Full Playing XI - {team1} vs {team2}"):
