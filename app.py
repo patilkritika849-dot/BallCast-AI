@@ -1,114 +1,96 @@
 import streamlit as st
 import pandas as pd
-import plotly.express as px
+import numpy as np
+import plotly.graph_objects as go
 
-st.set_page_config(page_title="IPL - Cricbuzz Analytics Dashboard", layout="wide")
+st.set_page_config(page_title="Live Cricket Predictive Engine", layout="wide")
 
-# --- DARK CRICBUZZ THEME ---
+# --- DARK THEME - SAMPLE SARKHA ---
 st.markdown("""
 <style>
-.stApp { background-color: #0E1628; color: white; }
-h1,h2,h3 { color: white !important; }
-div[data-testid="stMetric"] { background-color: #1A243A; border-radius: 12px; padding: 10px; border: 1px solid #2A3A5A; }
-div[data-testid="stMetricLabel"] { color: #9AA8C7 !important; }
-div[data-testid="stMetricValue"] { color: white !important; }
+.stApp { background-color: #0B0F1A; color: white; }
+div[data-testid="stMetric"] { background-color: #121A2E; border-radius: 10px; padding: 12px; border: 1px solid #1E2A45; }
 </style>
 """, unsafe_allow_html=True)
 
-# --- HEADER - PHOTO SARKHA ---
-col_h1, col_h2 = st.columns([4,1])
-with col_h1:
-    st.markdown("### 🏏 IPL • Cricbuzz Analytics Dashboard")
-    st.caption("IPL 2024 • Updated 2 mins ago • LIVE")
-with col_h2:
-    st.success("● LIVE")
+# --- HEADER ---
+st.markdown("### Live Cricket Predictive Engine & Analytics Dashboard")
+st.caption("Last updated: 14:32:12 • 12 Oct 2024")
 
-# --- CONTROLS - TUZE PAHILE INPUTS ---
-with st.sidebar:
-    st.markdown("### Match Controller Layer")
-    team1 = st.selectbox("Batting Team", ["MI","CSK","RCB","KKR","SRH"])
-    team2 = st.selectbox("Bowling Team", ["CSK","MI","RCB","KKR","SRH"])
-    score = st.number_input("Current Score", value=142)
-    wickets = st.number_input("Wickets", value=4)
-    overs = st.number_input("Overs", value=15.2)
-    target = st.number_input("Target", value=191)
-    venue = st.selectbox("Venue", ["Wankhede Stadium","Chepauk","Eden Gardens"])
+# --- TABS - SAMPLE SARKHE ---
+tab1, tab2, tab3, tab4 = st.tabs(["Live Dashboard", "Historical Exploratory Data", "MLOps Tracking", "Production Deployment Pipeline"])
 
-# --- CALCULATION ---
-balls_bowled = int(overs*6)
-balls_left = 120 - balls_bowled
-crr = round(score/overs, 2) if overs>0 else 0
-rrr = round((target-score)/(balls_left/6), 2) if balls_left>0 else 0
-win_prob = int(max(10, min(90, 58 + (crr-rrr)*4 - wickets*2)))
-prob2 = 100 - win_prob
+with tab1:
+    # --- SIDEBAR - MATCH CONTROLLER LAYER ---
+    with st.sidebar:
+        st.markdown("### Match Controller Layer")
+        target = st.number_input("Target", value=180)
+        balls_bowled = st.number_input("Balls Bowled", value=60)
+        current_score = st.number_input("Current Score", value=90)
+        wickets = st.number_input("Wickets Lost", value=3)
+        st.markdown("---")
+        st.markdown("🟢 Live • Auto-refresh: 5s")
 
-# --- ROW 1: LIVE SCORE + WIN PREDICTION ---
-c1, c2 = st.columns([1.5, 1])
+    # --- CALCULATION - PROPER WAY ---
+    overs = balls_bowled / 6
+    crr = round(current_score / overs, 2) if overs > 0 else 0
+    balls_left = 120 - balls_bowled
+    runs_needed = target - current_score
+    rrr = round(runs_needed / (balls_left/6), 2) if balls_left > 0 else 0
+    # Win Probability Logic
+    win_prob = round(max(5, min(95, 50 + (crr - rrr)*5 - wickets*3 + 8)), 1)
 
-with c1:
-    st.markdown(f"""
-    <div style="background:#1A243A; padding:20px; border-radius:15px;">
-    <span style="color:#FF6B35;">LIVE SCORE • Match 42</span><br>
-    <span style="color:grey;">{team1} vs {team2} • {venue} • Today, 7:30 PM IST</span>
-    <h1 style="font-size:50px; margin:0;">{team1} {score}/{wickets}</h1>
-    <p>({overs} / 20 overs) • Run Rate: {crr} • Required Run Rate: {rrr}</p>
-    <p style="color:#FFB300;">● {team2} Bowling • Target: {target}</p>
-    <hr>
-    <b>BATSMEN</b><br>
-    🏏 Rohit Sharma 58* (38) <span style="color:#FF6B35;">STRIKING</span><br>
-    🏏 Suryakumar Yadav 32* (20)<br><br>
-    <b>CURRENT BOWLER</b><br>
-    🎯 Ravindra Jadeja • 1-24 (3 overs) • Econ: 8.00 • Dot Balls: 7<br>
-    Partnership: 88 runs (54 balls) • 61 rpo
-    </div>
-    """, unsafe_allow_html=True)
+    # --- TOP 4 CARDS - SAMPLE SARKHE ---
+    k1, k2, k3, k4 = st.columns(4)
+    with k1:
+        st.metric("Chase Score Status", f"{current_score}/{wickets}")
+        st.caption("Chase")
+    with k2:
+        st.metric("Current Run Rate", f"{crr:.2f}")
+        st.caption("Status")
+    with k3:
+        st.metric("Required Run Rate", f"{rrr:.2f}")
+        st.caption("Status")
+    with k4:
+        st.markdown(f"""
+        <div style="background:#1E3A8A; padding:12px; border-radius:10px; text-align:center;">
+        <div style="font-size:13px; color:#93C5FD;">Win Probability</div>
+        <div style="font-size:32px; font-weight:bold; color:#60A5FA;">{win_prob}%</div>
+        </div>
+        """, unsafe_allow_html=True)
 
-with c2:
-    st.markdown(f"""
-    <div style="background:#1A243A; padding:20px; border-radius:15px; text-align:center;">
-    <b>MATCH WIN PREDICTION</b><br>
-    <h2 style="color:#FF6B35;">{team1} {win_prob}% — {team2} {prob2}%</h2>
-    <p>🔵 {team1} Win Probability: {win_prob}%<br>🟠 {team2} Win Probability: {prob2}%</p>
-    <p style="color:grey; font-size:12px;">Momentum: {team1} • Wickets in Hand: {team1} 6 • Venue Avg 1st Inns: 180</p>
-    </div>
-    """, unsafe_allow_html=True)
-    # Win Probability Trend Graph
-    df_trend = pd.DataFrame({"Overs":[5,8,10,12,15], "Win Prob":[72,65,68,60,win_prob]})
-    fig = px.area(df_trend, x="Overs", y="Win Prob", title="Win Probability Trend")
-    fig.update_layout(paper_bgcolor="#1A243A", plot_bgcolor="#1A243A", font_color="white", height=180)
+    # --- GRAPH - LIVE IN-GAME STATE TRANSITIONS ---
+    st.markdown("### Live In-Game State Transitions")
+    st.caption("Win probability over balls bowled • Updated live")
+
+    # Fake live data for smooth graph like sample
+    np.random.seed(42)
+    x = list(range(24, int(balls_bowled)+1, 2))
+    y = [60 + np.sin(i/5)*8 + np.random.uniform(-4,4) for i in range(len(x))]
+    y[-1] = win_prob
+
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(x=x, y=y, mode='lines', name='Win Probability', line=dict(color='#3B82F6', width=2), fill='tozeroy', fillcolor='rgba(59,130,246,0.15)'))
+    fig.update_layout(
+        paper_bgcolor="#0B0F1A", plot_bgcolor="#0B0F1A", font_color="white",
+        xaxis_title="Balls Bowled", yaxis_title="Win Probability (%)",
+        yaxis_range=[40,85], height=300, margin=dict(l=0,r=0,t=10,b=0)
+    )
     st.plotly_chart(fig, use_container_width=True)
 
-# --- ROW 2: TOP BATSMEN + TOP BOWLERS ---
-b1, b2 = st.columns(2)
+    st.info(f"Need {runs_needed} runs in {balls_left} balls • CRR: {crr} • RRR: {rrr} • Momentum: {'Batting Team' if win_prob>50 else 'Bowling Team'}")
 
-with b1:
-    st.markdown("#### TOP BATSMEN • IPL 2024")
-    st.markdown("""
-    | Player | Team | Runs |
-    | :--- | :--- | :--- |
-    | 🥇 Virat Kohli | RCB | **487 runs** • SR 144.3 |
-    | 🥈 Ruturaj Gaikwad | CSK | **452 runs** • SR 139.4 |
-    | 🥉 Rohit Sharma | MI | **421 runs** • SR 141.0 |
-    """)
+with tab2:
+    st.markdown("### Historical Exploratory Data")
+    st.write("Matches: 1095 • Deliveries: 260k+ • Seasons: 2008-2024")
+    df = pd.DataFrame({"Team":["MI","CSK","RCB","KKR"],"Wins":[6,5,4,4]})
+    st.bar_chart(df.set_index("Team"))
 
-with b2:
-    st.markdown("#### TOP BOWLERS • IPL 2024")
-    st.markdown("""
-    | Player | Team | Wickets |
-    | :--- | :--- | :--- |
-    | 🥇 Jasprit Bumrah | MI | **14 wickets** • Econ 7.20 |
-    | 🥈 Tushar Deshpande | CSK | **12 wickets** • Econ 8.40 |
-    | 🥉 Ravindra Jadeja | CSK | **10 wickets** • Econ 7.50 |
-    """)
+with tab3:
+    st.markdown("### MLOps Tracking")
+    st.metric("Model Accuracy", "84.2%")
+    st.metric("Latency", "45 ms")
 
-# --- ROW 3: TEAM WINS CHART ---
-st.markdown("#### TEAM WINS CHART • IPL 2024")
-df_wins = pd.DataFrame({
-    "Team": ["MI","CSK","RCB","KKR","SRH","GT"],
-    "Wins": [6,5,4,4,4,3]
-})
-fig2 = px.bar(df_wins, x="Team", y="Wins", color="Team", text="Wins", title="Wins so far this season")
-fig2.update_layout(paper_bgcolor="#1A243A", plot_bgcolor="#1A243A", font_color="white", height=280, showlegend=False)
-st.plotly_chart(fig2, use_container_width=True)
-
-st.caption("Insights are predictive and based on current match state, historical venue data & player form • Data updated live")
+with tab4:
+    st.markdown("### Production Deployment Pipeline")
+    st.success("✅ GitHub → Streamlit Cloud → Live")
